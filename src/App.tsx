@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Navbar, Footer } from "./components/Layout";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
 import { SaleBanner, FooterBanner, BrandStrip, BestSellers, BestBanners } from "./components/Promo";
 import Banner from "./components/Banner";
 import ProductCard from "./components/ProductCard";
@@ -8,6 +9,8 @@ import Shop from "./pages/Shop";
 import Info from "./pages/Info";
 import Track from "./pages/Track";
 import ProductPage from "./pages/Product";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import { getProducts } from "./services/api";
 import type { CartItem, Product } from "./types";
 
@@ -60,7 +63,11 @@ export default function App() {
     content = <Track />;
   } else if (page === "best-sellers") {
     content = <BestSellers products={products} onAdd={add} />;
-  } else if (["about", "delivery", "faq", "contact", "returns"].includes(page)) {
+  } else if (page === "about") {
+    content = <About />;
+  } else if (page === "contact") {
+    content = <Contact />;
+  } else if (["delivery", "faq", "returns"].includes(page)) {
     content = <Info page={page} />;
   } else {
     content = (

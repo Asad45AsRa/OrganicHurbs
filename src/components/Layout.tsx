@@ -18,7 +18,7 @@ export function Navbar({ categories, query, onQuery, count, onCart }: Props) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
         <button className="lg:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <FaXmark /> : <FaBars />}</button>
         <a href="#/" onClick={close} className="flex items-center gap-2 font-display text-3xl font-bold text-leaf"><FaLeaf className="text-xl text-gold" />Organic Herbs</a>
-        <nav className={`${menu ? "flex" : "hidden"} order-last w-full flex-col gap-3 font-medium lg:order-none lg:ml-6 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6`}>
+        <nav className={`${menu ? "" : "max-lg:hidden"} flex order-last w-full flex-col gap-3 font-medium lg:order-none lg:ml-6 lg:w-auto lg:flex-row lg:items-center lg:gap-6`}>
           <div className="relative" onMouseEnter={() => setDrop(true)} onMouseLeave={() => setDrop(false)}>
             <button className={`flex items-center gap-1 ${hover}`} aria-expanded={drop} onClick={() => setDrop(!drop)}>Shop <FaChevronDown className="text-xs" /></button>
             {drop && (

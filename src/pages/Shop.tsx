@@ -1,6 +1,17 @@
 import { useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { rs, type Product } from "../types";
+import { FaBorderAll, FaHandSparkles, FaJar, FaLeaf, FaMortarPestle, FaOilCan, FaPumpSoap, FaSliders, FaSpa } from "react-icons/fa6";
+
+const ICONS: Record<string, typeof FaLeaf> = {
+  "": FaBorderAll,
+  "Body wash": FaPumpSoap,
+  "Ubtan": FaMortarPestle,
+  "Face cream": FaSpa,
+  "Hand and feet": FaHandSparkles,
+  "Shampoo and conditioner": FaJar,
+  "Hair oil": FaOilCan,
+};
 
 interface Props { products: Product[]; category: string; query: string; onAdd: (p: Product) => void; }
 
@@ -17,17 +28,45 @@ export default function Shop({ products, category, query, onAdd }: Props) {
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[240px_1fr]">
-      <aside className="h-fit rounded-lg border border-gray-200 p-5">
-        <h2 className="text-2xl font-bold">Shopping options</h2>
-        <label className="mt-4 block font-medium">Price up to {rs(max ?? top)}
-          <input type="range" min={0} max={top} step={50} value={max ?? top} onChange={(e) => setMax(Number(e.target.value))} className="mt-2 w-full accent-leaf" />
-        </label>
-        <h3 className="mb-2 mt-5 font-bold">Category</h3>
-        {["", ...categories].map((c) => (
-          <a key={c} href={c ? `#/shop/${encodeURIComponent(c)}` : "#/shop"} className={`block py-1 hover:text-gold ${c === category ? "font-semibold text-leaf" : ""}`}>
-            {c || "All products"} <span className="text-gray-400">({c ? products.filter((p) => p.category === c).length : products.length})</span>
-          </a>
-        ))}
+      <aside className="self-start overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-lg lg:sticky lg:top-36">
+        <h2 className="flex items-center gap-3 bg-leaf px-5 py-4 text-2xl font-bold text-white">
+          <FaSliders className="text-lg" /> Shop filters
+        </h2>
+
+        <div className="border-b border-gray-100 p-5">
+          <div className="flex items-center justify-between">
+            <span className="font-medium">Max price</span>
+            <span className="rounded-full bg-mint px-3 py-1 text-sm font-semibold text-leaf">{rs(max ?? top)}</span>
+          </div>
+          <input type="range" aria-label="Maximum price" min={0} max={top} step={50} value={max ?? top}
+            onChange={(e) => setMax(Number(e.target.value))} className="mt-4 w-full accent-leaf" />
+          <div className="flex justify-between text-xs text-gray-400">
+            <span>{rs(0)}</span><span>{rs(top)}</span>
+          </div>
+          {max !== null && (
+            <button onClick={() => setMax(null)} className="mt-2 text-sm text-sale underline">Reset price</button>
+          )}
+        </div>
+
+        <nav className="p-3">
+          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">Categories</p>
+          {["", ...categories].map((c) => {
+            const Icon = ICONS[c] ?? FaLeaf;
+            const active = c === category;
+            return (
+              <a key={c} href={c ? `#/shop/${encodeURIComponent(c)}` : "#/shop"} aria-current={active ? "page" : undefined}
+                className={`group mb-1 flex items-center gap-3 rounded-2xl p-2 ${active ? "bg-leaf text-white shadow-md" : "hover:translate-x-1 hover:bg-mint"}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${active ? "bg-white text-leaf" : "bg-mint text-leaf group-hover:bg-white"}`}>
+                  <Icon />
+                </span>
+                <span className="flex-1 text-sm font-medium leading-tight">{c || "All products"}</span>
+                <span className={`rounded-full px-2 py-0.5 text-xs ${active ? "bg-white/20" : "bg-gray-100 text-gray-500"}`}>
+                  {c ? products.filter((p) => p.category === c).length : products.length}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
       </aside>
       <section>
         <h1 className="text-4xl font-bold text-leaf">{category || "All products"}</h1>
