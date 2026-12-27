@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@theme {
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --color-leaf: #3f7d58;
+  --color-mint: #f1f8f2;
+  --color-sale: #c4563a;
+  --color-gold: #b8923f;
+}
+body { background: #fff; color: #222b23; }
+h1, h2, h3 { font-family: var(--font-display); }
+h3 { font-size: 1.25rem; }
+button { cursor: pointer; }
+
+/* Effects */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+main > * { animation: rise .6s ease both; }
+main a, main button { transition: transform .25s, box-shadow .25s, background-color .25s, color .25s; }
+article { transition: transform .3s, box-shadow .3s, border-color .3s; background: #fff; }
+article:hover { transform: translateY(-8px); box-shadow: 0 18px 35px #3f7d5826; border-color: #a9cdb4; }
+article img, a.bg-mint img { transition: transform .4s; }
+article:hover img, a.bg-mint:hover img { transform: scale(1.07) rotate(-1deg); }
+article > a { overflow: hidden; border-radius: .375rem; }
+a.bg-mint:hover { transform: translateY(-5px); }
+button.bg-leaf:hover, a.bg-leaf:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #3f7d5850; }
+main section img[alt^="Herbal shampoo"] { animation: float 6s ease-in-out infinite; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *:hover { animation: none !important; transition: none !important; } }
