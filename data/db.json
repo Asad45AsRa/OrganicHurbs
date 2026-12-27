@@ -1,0 +1,108 @@
+{
+  "orders": [],
+  "products": [
+    {
+      "id": "cocoa-wash",
+      "name": "Cocoa Butter Body Wash",
+      "category": "Body wash",
+      "about": "",
+      "image": "/images/cocoa-wash.jpg",
+      "size": "250 ml",
+      "price": 1499,
+      "extra": {
+        "size": "500 ml",
+        "price": 2499
+      }
+    },
+    {
+      "id": "bridal-ubtan",
+      "name": "Bridal Ubtan",
+      "category": "Ubtan",
+      "about": "",
+      "image": "/images/bridal-ubtan.jpg",
+      "size": "200 g",
+      "price": 899,
+      "extra": {
+        "size": "400 g",
+        "price": 1399
+      }
+    },
+    {
+      "id": "gluta-cream",
+      "name": "Glutathione Formula",
+      "category": "Face cream",
+      "about": "",
+      "image": "/images/gluta-cream.jpg",
+      "size": "50 g",
+      "price": 1099,
+      "extra": {
+        "size": "100 g",
+        "price": 1799
+      }
+    },
+    {
+      "id": "zafrani-cream",
+      "name": "Organic Hand & Feet Zafrani Cream",
+      "category": "Hand and feet",
+      "about": "",
+      "image": "/images/zafrani-cream.jpg",
+      "size": "100 g",
+      "price": 1149,
+      "extra": {
+        "size": "200 g",
+        "price": 1849
+      }
+    },
+    {
+      "id": "shampoo",
+      "name": "Organic Shampoo",
+      "category": "Shampoo and conditioner",
+      "about": "",
+      "image": "/images/shampoo.jpg",
+      "size": "250 ml",
+      "price": 1499,
+      "extra": {
+        "size": "500 ml",
+        "price": 2599
+      }
+    },
+    {
+      "id": "conditioner",
+      "name": "Organic Conditioner",
+      "category": "Shampoo and conditioner",
+      "about": "",
+      "image": "/images/conditioner.jpg",
+      "size": "250 ml",
+      "price": 1499,
+      "extra": {
+        "size": "500 ml",
+        "price": 2599
+      }
+    },
+    {
+      "id": "hair-oil",
+      "name": "100% Pure Herbal Hair Oil",
+      "category": "Hair oil",
+      "about": "",
+      "image": "/images/hair-oil.jpg",
+      "size": "200 ml",
+      "price": 1299,
+      "extra": {
+        "size": "400 ml",
+        "price": 2299
+      }
+    }
+  ],
+  "settings": {
+    "bannerTitle": "New Year Sale 2027",
+    "bannerText": "Special prices on herbal skin and hair care for a fresh start to the year.",
+    "saleTitle": "New Year Sale 2027",
+    "soldTitle": "Most sold",
+    "best": [
+      "shampoo",
+      "hair-oil",
+      "bridal-ubtan",
+      "cocoa-wash"
+    ]
+  }
+}

@@ -1,42 +1,40 @@
-// All backend communication lives in this file.
-// Set VITE_API_URL in .env to use your server. When it is empty, demo data is used.
-//   GET  {API}/products -> Product[]
-//   POST {API}/orders   (OrderPayload) -> { orderId: string }
-// The server must calculate prices and delivery itself; never trust the browser.
-import type { OrderPayload, Product } from "../types";
+// All backend calls live here. The server is server.js.
+import { useEffect, useState } from "react";
+import type { Customer, OrderPayload, Product } from "../types";
 
-const API = import.meta.env.VITE_API_URL as string | undefined;
-export const isDemo = !API;
+const API = (import.meta.env.VITE_API_URL as string | undefined) || "/api";
+export const isDemo = false;
 
-const p = (id: string, name: string, category: string, size: string, price: number, oldPrice: number): Product =>
-  ({ id, name, category, size, price, oldPrice, image: `/images/${id}.jpg` });
-
-const demo: Product[] = [
-  p("cocoa-wash", "Coco Butter Body Wash", "Body wash", "250 ml", 850, 1100),
-  p("bridal-ubtan", "Bridal Ubtan", "Ubtan", "200 g", 750, 950),
-  p("gluta-cream", "Glutathione Whitening Cream", "Face cream", "50 g", 1450, 1800),
-  p("zafrani-cream", "Hand and Feet Whitening Zafrani Cream", "Hand and feet", "100 g", 900, 1150),
-  p("shampoo", "Herbal Shampoo", "Shampoo and conditioner", "250 ml", 800, 1000),
-  p("conditioner", "Herbal Conditioner", "Shampoo and conditioner", "250 ml", 850, 1050),
-  p("hair-oil", "Herbal Hair Oil", "Hair oil", "200 ml", 700, 900),
-];
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(API + path, { headers: { "Content-Type": "application/json" }, ...init });
-  if (!res.ok) throw new Error(`Request failed (${res.status})`);
-  return res.json() as Promise<T>;
+async function request<T>(path: string, method = "GET", data?: unknown, token?: string): Promise<T> {
+  const res = await fetch(API + path, {
+    method,
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) },
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  const out = await res.json().catch(() => null);
+  if (!res.ok || out === null) throw new Error(out?.error ?? "Server is not reachable");
+  return out as T;
 }
 
-export const getProducts = (): Promise<Product[]> =>
-  isDemo ? Promise.resolve(demo) : request<Product[]>("/products");
+export interface Settings { bannerTitle: string; bannerText: string; saleTitle: string; soldTitle: string; best: string[]; }
+export const getSettings = () => request<Settings>("/settings");
+export function useSettings() {
+  const [s, setS] = useState<Settings | null>(null);
+  useEffect(() => { getSettings().then(setS).catch(() => {}); }, []);
+  return s;
+}
 
-export const placeOrder = (order: OrderPayload): Promise<{ orderId: string }> =>
-  isDemo
-    ? Promise.resolve({ orderId: "DEMO-" + Date.now().toString().slice(-6) })
-    : request("/orders", { method: "POST", body: JSON.stringify(order) });
+export const getProducts = () => request<Product[]>("/products");
+export const placeOrder = (order: OrderPayload) => request<{ orderId: string }>("/orders", "POST", order);
+export const trackOrder = (id: string, phone: string) => request<{ status: string }>(`/orders/${encodeURIComponent(id)}?phone=${encodeURIComponent(phone)}`);
 
-//   GET  {API}/orders/{orderId}?phone=03XXXXXXXXX -> { status: string }
-export const trackOrder = (orderId: string, phone: string): Promise<{ status: string }> =>
-  isDemo
-    ? Promise.resolve({ status: "Tracking is not connected yet. Please contact us about your order." })
-    : request(`/orders/${encodeURIComponent(orderId)}?phone=${encodeURIComponent(phone)}`);
+interface Order { id: string; date: string; status: string; total: number; customer: Customer; lines: { name: string; qty: number; price: number }[]; }
+
+export const admin = {
+  login: (email: string, password: string) => request<{ token: string }>("/admin/login", "POST", { email, password }),
+  orders: (t: string) => request<Order[]>("/admin/orders", "GET", undefined, t),
+  status: (t: string, id: string, status: string) => request<Order>("/admin/orders", "PUT", { id, status }, t),
+  saveProducts: (t: string, list: Product[]) => request<Product[]>("/admin/products", "PUT", list, t),
+  saveSettings: (t: string, s: Settings) => request<Settings>("/admin/settings", "PUT", s, t),
+  image: (t: string, id: string, data: string) => request<{ ok: boolean }>("/admin/image", "POST", { id, data }, t),
+};

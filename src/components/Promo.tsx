@@ -3,13 +3,13 @@ import { FaTags, FaTruck } from "react-icons/fa6";
 import ProductCard from "./ProductCard";
 import Img from "./Img";
 import { rs, type Product } from "../types";
+import { useSettings } from "../services/api";
 
-// Choose your best sellers here, using product ids.
-const BEST = ["shampoo", "hair-oil", "bridal-ubtan", "cocoa-wash"];
 // Put your logos in public/images/brands/ as 1.png, 2.png and so on.
 const LOGOS = [1, 2, 3, 4, 5, 6, 7];
 
 export function SaleBanner({ products }: { products: Product[] }) {
+  const settings = useSettings();
   const sale = products.filter((p) => p.oldPrice && p.oldPrice > p.price);
   if (!sale.length) return null;
   const best = Math.max(...sale.map((p) => Math.round((1 - p.price / p.oldPrice!) * 100)));
@@ -27,7 +27,7 @@ export function SaleBanner({ products }: { products: Product[] }) {
             <span className="text-xs font-semibold">OFF</span>
           </div>
           <div className="flex-1">
-            <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">New Year Sale 2027</h2>
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{settings?.saleTitle ?? "New Year Sale 2027"}</h2>
             <p className="mt-2 text-white/90">{sale.length} products are discounted right now.</p>
           </div>
           <a href="#/best-sellers" className="w-full rounded-full bg-white px-8 py-3 font-semibold text-sale hover:shadow-lg md:w-auto">
@@ -96,22 +96,24 @@ export function BrandStrip() {
 }
 
 export function BestSellers({ products, onAdd }: { products: Product[]; onAdd: (p: Product) => void }) {
+  const settings = useSettings();
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="mb-6 text-5xl font-bold text-leaf">Best sellers</h1>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {products.filter((p) => BEST.includes(p.id)).map((p) => <ProductCard key={p.id} product={p} onAdd={() => onAdd(p)} />)}
+        {products.filter((p) => settings?.best.includes(p.id)).map((p) => <ProductCard key={p.id} product={p} onAdd={() => onAdd(p)} />)}
       </div>
     </div>
   );
 }
 
 export function BestBanners({ products }: { products: Product[] }) {
+  const settings = useSettings();
   return (
     <section className="mx-auto mt-14 max-w-6xl px-4">
-      <h2 className="mb-6 text-center text-4xl font-bold text-leaf">Most sold</h2>
+      <h2 className="mb-6 text-center text-4xl font-bold text-leaf">{settings?.soldTitle ?? "Most sold"}</h2>
       <div className="grid gap-4 md:grid-cols-2">
-        {products.filter((p) => BEST.includes(p.id)).map((p) => (
+        {products.filter((p) => settings?.best.includes(p.id)).map((p) => (
           <a key={p.id} href={`#/product/${p.id}`} className="relative block h-56 overflow-hidden rounded-2xl bg-mint hover:shadow-lg">
             <div className="absolute inset-y-0 right-0 w-[55%] [mask-image:linear-gradient(to_right,transparent,black_35%)]">
               <Img name={p.id} alt={p.name} className="h-full w-full object-cover" />

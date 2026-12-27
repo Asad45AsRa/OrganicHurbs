@@ -33,15 +33,15 @@ export default function ProductPage({ product, onAdd }: { product: Product; onAd
   const [tab, setTab] = useState(TABS[0]);
   const info = INFO[product.id];
   const details = DETAILS[product.id];
-  const [size, price, oldPrice] = info?.extra ?? ["", 0, 0];
-  const chosen: Product = big && info
+  const { size = "", price = 0, oldPrice } = product.extra ?? {};
+  const chosen: Product = big && size
     ? { ...product, id: `${product.id}:${size}`, name: `${product.name} (${size})`, size, price, oldPrice }
     : product;
   const save = chosen.oldPrice ? chosen.oldPrice - chosen.price : 0;
   const step = "flex h-12 w-12 items-center justify-center hover:bg-mint";
 
   const content: Record<string, string> = {
-    "Description": `${info?.about ?? ""} Size: ${chosen.size}. Category: ${product.category}.`,
+    "Description": `${product.about || info?.about || ""} Size: ${chosen.size}. Category: ${product.category}.`,
     "Ingredients": details?.ingredients ?? "",
     "How to use": info?.use ?? "",
     "Safety and storage": "For external use only. Patch test on your inner arm and wait 24 hours before full use. Stop if you notice irritation. Keep away from eyes and children. Store closed in a cool, dry place and check the expiry date on the pack.",
@@ -62,7 +62,7 @@ export default function ProductPage({ product, onAdd }: { product: Product; onAd
           <span className="rounded-full bg-mint px-4 py-1 text-sm font-medium text-leaf">{product.category}</span>
           <h1 className="mt-3 text-4xl font-bold text-leaf lg:text-5xl">{product.name}</h1>
           <p className="mt-4 text-3xl font-semibold">{rs(chosen.price)}{chosen.oldPrice && <s className="ml-3 text-lg font-normal text-gray-400">{rs(chosen.oldPrice)}</s>}</p>
-          <p className="mt-4 text-gray-600">{info?.tagline ?? info?.about}</p>
+          <p className="mt-4 text-gray-600">{product.about || info?.tagline || info?.about}</p>
 
           <ul className="mt-4 space-y-2">
             {details?.points.map((t) => (

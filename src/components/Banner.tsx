@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaChevronLeft, FaChevronRight, FaGift, FaLeaf, FaMoneyBillWave, FaTruck } from "react-icons/fa6";
 import Img from "./Img";
+import { useSettings } from "../services/api";
 
 // Add more names, e.g. "banner2", to turn this into a slider. Arrows appear automatically.
 const SLIDES = ["banner"];
@@ -14,6 +15,7 @@ const perks = [
 const arrow = "absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white md:flex";
 
 export default function Banner() {
+  const settings = useSettings();
   const [slide, setSlide] = useState(0);
   const move = (step: number) => setSlide((s) => (s + step + SLIDES.length) % SLIDES.length);
 
@@ -27,8 +29,8 @@ export default function Banner() {
 
         <div className="relative mx-auto flex h-full max-w-6xl items-center px-4 py-8 md:absolute md:inset-0 md:py-0">
           <div className="flex max-w-md flex-col items-start gap-5">
-            <h1 className="text-5xl font-bold leading-tight text-leaf">New Year Sale 2027</h1>
-            <p className="text-lg">Special prices on herbal skin and hair care for a fresh start to the year.</p>
+            <h1 className="text-5xl font-bold leading-tight text-leaf">{settings?.bannerTitle ?? "New Year Sale 2027"}</h1>
+            <p className="text-lg">{settings?.bannerText ?? "Special prices on herbal skin and hair care."}</p>
             <div className="flex flex-wrap gap-3">
               <a href="#products" className="flex items-center gap-2 rounded-lg bg-sale px-7 py-3 font-semibold text-white shadow-[0_5px_0_#8a2f1f]">
                 <FaGift /> Shop the sale

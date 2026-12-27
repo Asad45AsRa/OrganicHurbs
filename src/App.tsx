@@ -11,6 +11,7 @@ import Track from "./pages/Track";
 import ProductPage from "./pages/Product";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
 import { getProducts } from "./services/api";
 import type { CartItem, Product } from "./types";
 
@@ -83,6 +84,8 @@ export default function App() {
       </>
     );
   }
+
+  if (hash.replace(/[#/]/g, "") === "admin") return <Admin />;
 
   return (
     <>
